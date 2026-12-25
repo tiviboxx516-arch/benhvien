@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CAREPATH – Bản thử nghiệm độc lập</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1677d2;--deep:#0b3b6f;--teal:#0f8b84;--navy:#10233f;--line:#dbe7f1;--sh:0 10px 30px -18px #0b3b6f66}
+*{box-sizing:border-box}html{scroll-behavior:smooth}html.easy{font-size:21px}
+body{margin:0;background:#f7fafc;color:var(--navy);font-family:"Be Vietnam Pro",system-ui,sans-serif;line-height:1.65}
+header{position:sticky;top:0;z-index:3;background:#fffffff2;border-bottom:1px solid var(--line)}
+.bar,main,footer{max-width:60rem;margin:auto;padding:.7rem 1.1rem}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.logo{display:flex;gap:.6rem;align-items:center;font-weight:700;font-size:1.15rem;color:var(--deep);text-decoration:none;line-height:1.2}
+.logo i{font-style:normal;background:linear-gradient(135deg,var(--blue),var(--teal));color:#fff;border-radius:.7rem;width:2.5rem;height:2.5rem;display:grid;place-items:center;font-size:1.6rem}
+.logo small{display:block;font-size:.7rem;font-weight:400;color:#526a85}
+nav{display:flex;gap:.2rem}nav a{padding:.45rem .8rem;border-radius:2rem;color:var(--navy);text-decoration:none;text-align:center}nav a span{display:none}
+nav a[aria-current]{background:#e3f0fc;color:var(--deep);font-weight:700}
+a{color:#0d62b0}h1{font-size:clamp(1.6rem,4.5vw,2.4rem);line-height:1.25;margin:.8rem 0}
+button,input,select,.btn{font:inherit;min-height:3rem;padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:.8rem;background:#fff;color:var(--navy);margin:.25rem 0;cursor:pointer}
+.tools button{min-height:2.5rem;padding:.3rem .8rem;font-size:.85rem}
+.btn,button[aria-pressed=true]{display:inline-block;background:var(--blue);border-color:var(--blue);color:#fff;text-decoration:none;font-weight:700}
+button:disabled{opacity:.45;cursor:default}
+input,select{width:100%;margin:.4rem 0 .8rem;box-shadow:var(--sh)}
+:focus-visible{outline:3px solid #b45309;outline-offset:2px}
+.hero{background:linear-gradient(135deg,var(--deep),var(--blue) 65%,var(--teal));color:#fff;border-radius:1.6rem;padding:clamp(1.3rem,5vw,3rem)}
+.hero h1{margin-top:0;max-width:20ch}.hero input{min-height:3.8rem;border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.8rem;margin:1rem 0}
+.tile{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:1rem;padding:1rem;text-decoration:none;color:var(--navy);box-shadow:var(--sh)}
+.tile b{display:block}.tile em{font-style:normal;font-size:2rem}.tile small{color:#526a85}
+.cta{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;background:#e2f4f2;border-radius:1.2rem;padding:1.2rem}
+main ul{list-style:none;padding:0}main ul li{background:#fff;border:1px solid var(--line);border-radius:.9rem;margin:.5rem 0;box-shadow:var(--sh)}
+main li a{display:flex;justify-content:space-between;padding:.9rem 1rem;text-decoration:none;font-weight:700}main li a::after{content:"›"}
+ul li>b{margin-left:1rem}main ul li:has(>b){padding:.8rem 1rem .8rem 0}
+ol{background:#fff;border-radius:1rem;padding:1rem 1rem 1rem 2.6rem;box-shadow:var(--sh)}
+details,.step{background:#fff;border:1px solid var(--line);border-radius:1rem;padding:1rem 1.2rem;margin:.6rem 0;box-shadow:var(--sh)}summary{font-weight:700;cursor:pointer}
+.step h2{margin:.3rem 0}progress{width:100%;accent-color:var(--teal);height:.7rem}
+svg{width:100%;max-width:30rem;background:#eaf5f7;border:1px solid var(--line);border-radius:1.2rem;font-weight:700}
+footer{font-size:.85rem;color:#526a85;padding-bottom:6.5rem}
+@media(max-width:720px){nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);justify-content:space-around;padding:.3rem}nav a{font-size:.68rem;padding:.35rem;border-radius:.8rem;flex:1}nav a span{display:block;font-size:1.35rem}header{position:static}}
+.easy body{color:#000}.easy .tile small,.easy footer,.easy .logo small{color:#000}
+</style>
+</head>
+<body>
+<header><div class="bar"><a class="logo" href="#home"><i aria-hidden="true">+</i><span>CAREPATH<small>Bản thử nghiệm độc lập</small></span></a><nav aria-label="Chính"><a href="#home"><span aria-hidden="true">🏠</span>Trang chủ</a><a href="#departments"><span aria-hidden="true">🏥</span>Khoa/phòng</a><a href="#map"><span aria-hidden="true">🗺️</span>Bản đồ</a><a href="#guide"><span aria-hidden="true">📋</span>Hướng dẫn</a><a href="#info"><span aria-hidden="true">ℹ️</span>Thông tin</a></nav><div class="tools"><button id="easy" aria-pressed="false">Dễ sử dụng</button> <button id="read">🔊 Đọc trang</button> <button id="stop">Dừng đọc</button></div></div></header>
+<main id="m" tabindex="-1"></main>
+<footer><a href="#faq">Câu hỏi thường gặp</a> | <a href="#about">Về dự án</a><p>CAREPATH là sản phẩm thử nghiệm độc lập, không phải website chính thức của bệnh viện và chưa được bệnh viện xác nhận hoặc phê duyệt. Thông tin minh họa không thay thế hướng dẫn của nhân viên y tế.</p></footer>
+<script>
+const $=s=>document.querySelector(s),m=$("#m");
+const book='<a class="btn" target="_blank" rel="noopener noreferrer" href="https://online.benhviendakhoatpquangninh.vn/dang-ky-kham">Đăng ký khám trực tuyến</a>';
+const ask="Vui lòng liên hệ bệnh viện để được hướng dẫn chính xác.";
+const places={cong:["Cổng chính",40,250],kham:["Khu khám bệnh",80,70],xn:["Xét nghiệm",250,70],cdha:["Chẩn đoán hình ảnh",240,190]};
+const deps=[["Khám Nội","kham"],["Khám Ngoại","kham"],["Nhi","kham"],["Tai Mũi Họng","kham"],["Da liễu","kham"],["Xét nghiệm","xn"],["Chẩn đoán hình ảnh","cdha"]];
+const end=[["Đến khu vực được chỉ định","Xem biển chỉ dẫn hoặc hỏi nhân viên."],["Làm theo hướng dẫn","Thực hiện theo nhân viên y tế."],["Nhận kết quả","Theo quy trình của bệnh viện."]];
+const guides={"Khám lần đầu":[["Chuẩn bị thông tin","Hỏi bệnh viện về giấy tờ cần mang."],["Đăng ký","Theo hướng dẫn chính thức."],...end],
+"Đã đăng ký trực tuyến":[["Giữ thông tin đăng ký","Mở lại xác nhận nếu có."],["Làm thủ tục","Hỏi quầy tiếp đón."],...end],
+"Tái khám":[["Chuẩn bị hồ sơ cũ","Hỏi bệnh viện cần mang gì."],["Đăng ký tái khám","Theo hướng dẫn chính thức."],...end],
+"Xét nghiệm":[["Kiểm tra chỉ định","Hỏi nhân viên y tế cách chuẩn bị."],...end]};
+const faqs=[["Tôi có thể tìm khoa/phòng ở đâu?",'Xem <a href="#departments">danh bạ minh họa</a>. '+ask],["Đăng ký khám trực tuyến ở đâu?",book],["Cần chuẩn bị gì trước khi khám?",ask],["Tra cứu kết quả khám ở đâu?",ask],["Tìm thông tin liên hệ thế nào?",ask],["Không tìm thấy địa điểm thì làm gì?","Hỏi nhân viên tại bệnh viện."]];
+const plain=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");
+const items=[...deps.map(d=>[d[0]+" (khoa mẫu)","#map/"+d[1]]),...Object.keys(guides).map((g,i)=>["Quy trình: "+g,"#guide/"+i]),...faqs.map(f=>[f[0],"#faq"]),["Liên hệ, lịch khám, địa chỉ","#info"]];
+const list=a=>a.length?"<ul>"+a.map(x=>`<li><a href="${x[1]}">${x[0]}</a></li>`).join("")+"</ul>":"<p>Không tìm thấy. Thử từ khác hoặc hỏi quầy tiếp đón.</p>";
+const search='<label>Bạn đang cần tìm gì?<input id="q" type="search" placeholder="Ví dụ: tai mui hong"></label><div id="r"></div>';
+const opts=s=>Object.entries(places).map(([k,p])=>`<option value="${k}"${k==s?" selected":""}>${p[0]}</option>`).join("");
+
+const views={
+home(){m.innerHTML=`<section class="hero"><h1>Chào mừng bạn đến với CAREPATH</h1><p>Đến đúng nơi. Hiểu đúng quy trình. An tâm hơn khi khám bệnh.</p>${search}</section><div class="grid"><a class="tile" style="--c:#1677d2" href="#departments"><em aria-hidden="true">🏥</em><b>Tìm khoa/phòng</b><small>Danh bạ minh họa</small></a><a class="tile" style="--c:#0f8b84" href="#guide"><em aria-hidden="true">📋</em><b>Quy trình khám</b><small>Xem từng bước</small></a><a class="tile" style="--c:#b45309" href="#info"><em aria-hidden="true">📅</em><b>Lịch khám</b><small>Thông tin cần biết</small></a><a class="tile" style="--c:#7c4dbe" href="#info"><em aria-hidden="true">📞</em><b>Liên hệ</b><small>Cách được hỗ trợ</small></a><a class="tile" style="--c:#2e7d32" href="#guide"><em aria-hidden="true">🎒</em><b>Chuẩn bị đi khám</b><small>Trước khi đến</small></a></div><h2>Khoa/phòng mẫu</h2>${list(deps.slice(0,4).map(d=>[d[0],"#map/"+d[1]]))}<div class="cta"><b>Đăng ký khám trên hệ thống của bệnh viện</b>${book}</div>`;
+$("#q").oninput=e=>{const q=plain(e.target.value.trim());$("#r").innerHTML=q?list(items.filter(x=>plain(x[0]).includes(q))):""}},
+departments(){m.innerHTML="<h1>Khoa/phòng</h1><p>Dữ liệu minh họa, chưa xác minh.</p>"+search;
+const show=()=>$("#r").innerHTML=list(deps.filter(d=>plain(d[0]).includes(plain($("#q").value.trim()))).map(d=>[d[0],"#map/"+d[1]]));$("#q").oninput=show;show()},
+map(to){m.innerHTML=`<h1>Bản đồ minh họa (DEMO MAP)</h1><p><b>Đây không phải sơ đồ thật. Không dùng để tìm đường tại bệnh viện.</b></p>
+<label>Điểm bắt đầu<select id="a">${opts("cong")}</select></label><label>Điểm đến<select id="b">${opts(places[to]?to:"kham")}</select></label>
+<button id="out">Thu nhỏ</button> <button id="in">Phóng to</button><div style="overflow:auto" id="box"></div><div id="steps"></div>`;
+let z=1;const draw=()=>{const a=places[$("#a").value],b=places[$("#b").value];
+$("#box").innerHTML=`<svg viewBox="0 0 320 290" style="width:${z*100}%;max-width:${z*30}rem" role="img" aria-label="Tuyến minh họa"><polyline points="${a[1]},${a[2]} ${a[1]},130 ${b[1]},130 ${b[1]},${b[2]}" fill="none" stroke="#1266b3" stroke-width="6" stroke-dasharray="10 5"/>${Object.values(places).map(p=>`<circle cx="${p[1]}" cy="${p[2]}" r="9" fill="${p==b?"#b45309":"#0f766e"}"/><text x="${p[1]}" y="${p[2]+24}" text-anchor="middle" font-size="11">${p[0]}</text>`).join("")}</svg>`;
+$("#steps").innerHTML=a==b?"<p>Điểm bắt đầu trùng điểm đến.</p>":`<ol><li>Bắt đầu tại ${a[0]}.</li><li>Đi ra hành lang giữa trên sơ đồ.</li><li>Theo đường nét đứt đến ${b[0]}.</li></ol>`};
+$("#a").onchange=$("#b").onchange=draw;$("#in").onclick=()=>{z=Math.min(3,z+.5);draw()};$("#out").onclick=()=>{z=Math.max(1,z-.5);draw()};draw()},
+guide(n){const names=Object.keys(guides);let f=names[n]||names[0],i=0;const draw=()=>{const s=guides[f];
+m.innerHTML=`<h1>Hướng dẫn quy trình</h1>${names.map(g=>`<button aria-pressed="${g==f}" data-g="${g}">${g}</button> `).join("")}<div class="step"><progress max="${s.length}" value="${i+1}" aria-label="Tiến độ"></progress><h2>Bước ${i+1}/${s.length}: ${s[i][0]}</h2><p>${s[i][1]}</p></div><button id="p"${i?"":" disabled"}>Quay lại</button> <button id="n"${i<s.length-1?"":" disabled"}>Tiếp theo</button><p><small>Nội dung minh họa, chưa có nguồn chính thức.</small></p>`;
+m.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{f=b.dataset.g;i=0;draw()});$("#p").onclick=()=>{i--;draw()};$("#n").onclick=()=>{i++;draw()}};draw()},
+info(){m.innerHTML="<h1>Thông tin cần biết</h1>"+book+"<ul>"+["Địa chỉ","Số điện thoại","Lịch khám","Tra cứu kết quả"].map(x=>`<li><b>${x}:</b> Chưa xác minh. ${ask}</li>`).join("")+"</ul>"},
+faq(){m.innerHTML="<h1>Câu hỏi thường gặp</h1>"+faqs.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("")},
+about(){m.innerHTML="<h1>Về dự án</h1><p>Prototype công nghệ độc lập do một học sinh phát triển, nhằm giúp tra cứu thông tin, tìm đường và xin ý kiến đóng góp.</p><p><b>Người phát triển:</b> [Điền tên của bạn]</p><p><b>Chưa xác minh:</b> danh sách khoa, vị trí, quy trình và thông tin liên hệ.</p>"}
+};
+function route(){const[v,a]=location.hash.slice(1).split("/");window.speechSynthesis?.cancel();(views[v]||views.home)(a);document.querySelectorAll("nav a").forEach(x=>x.hash=="#"+(views[v]?v:"home")?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));scrollTo(0,0)}
+let easy=false;try{easy=localStorage.getItem("easy")=="1"}catch(e){}
+function setEasy(){document.documentElement.classList.toggle("easy",easy);$("#easy").setAttribute("aria-pressed",easy);$("#easy").textContent=(easy?"✓ ":"")+"Dễ sử dụng"}
+$("#easy").onclick=()=>{easy=!easy;setEasy();try{localStorage.setItem("easy",easy?"1":"0")}catch(e){}};
+$("#read").onclick=()=>{if(!window.speechSynthesis)return alert("Trình duyệt không hỗ trợ đọc văn bản.");speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(m.innerText);u.lang="vi-VN";speechSynthesis.speak(u)};
+$("#stop").onclick=()=>window.speechSynthesis?.cancel();
+onhashchange=route;setEasy();route();
+</script>
+</body>
+</html>
